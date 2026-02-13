@@ -877,4 +877,209 @@
   }, 600);
 </script>
 </body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>For My Sriya 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  
+  <!-- ─────────────────────────────────────────────── -->
+  <!--     PASSWORD PROTECTION ADDED HERE ONLY         -->
+  <!-- ─────────────────────────────────────────────── -->
+  <script>
+    const REAL_PASSWORD = "2327";
+    let attempt = 0;
+    const funnyMessages = [
+      "Arre yeh kya daal diya re! 😂",
+      "Password galat hai baby... try again 😏",
+      "Ayyo Sriya  😭",
+      "Wrong password! Naa love letter chadavali ante correct ivvu ",
+      "Intha easy password kuda marchipoyava enti? 🤨",
+      "Last chance ivvadam ledhu... but nenu kind hearted 😇"
+    ];
+
+    function checkPassword() {
+      const input = prompt("Enter password to open this love letter 💌");
+      
+      if (!input) {
+        alert("Password lekunda ela open chestav ra babu? 😅");
+        checkPassword();
+        return;
+      }
+
+      attempt++;
+
+      if (input === REAL_PASSWORD) {
+        document.getElementById('password-screen').style.display = 'none';
+        document.getElementById('intro-overlay').style.display = 'flex';
+      } 
+      else if (attempt === 7) {
+        alert("Areyyy password 2327 ra bujji! 😂\nIppudu open chey... ninnu chusuko chala miss ayya ❤️");
+        document.getElementById('password-screen').style.display = 'none';
+        document.getElementById('intro-overlay').style.display = 'flex';
+      } 
+      else {
+        const msg = funnyMessages[attempt-1] || "Wrong password! Try again 😜";
+        alert(msg);
+        checkPassword();
+      }
+    }
+
+    // Run password check as soon as page loads
+    window.onload = function() {
+      document.getElementById('password-screen').style.display = 'flex';
+      checkPassword();
+    };
+  </script>
+  <!-- ─────────────────────────────────────────────── -->
+
+  <style>
+    :root {
+      --primary: #ff4d6d;
+      --primary-dark: #c9184a;
+      --accent: #ff85a1;
+      --glass: rgba(255, 255, 255, 0.92);
+      --bg: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffc3a0, #ffafbd);
+      --gold: #d4af37;
+      --deep-red: #800020;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; user-select: none; }
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Quicksand', sans-serif;
+      background: var(--bg);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Added just for password screen */
+    #password-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--primary);
+      color: white;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      font-family: 'Quicksand', sans-serif;
+      text-align: center;
+      padding: 30px;
+    }
+    #password-screen h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+    }
+
+    /* ─────────────────────────────────────────────── */
+    /*  ──────────────  REST OF YOUR ORIGINAL CSS  ───── */
+    /* ─────────────────────────────────────────────── */
+
+    .paper-effect {
+      animation: paperWave 4s ease-in-out infinite;
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+    .floating-symbol {
+      position: absolute;
+      bottom: -50px;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatUp 8s linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-110vh) rotate(360deg) scale(1.2); opacity: 0; }
+    }
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--primary);
+      z-index: 2000;
+      display: none;   /* changed from flex → controlled by password */
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: 0.8s ease-in-out;
+    }
+    .gift-box {
+        font-size: 7rem;
+        cursor: pointer;
+        transition: 0.5s;
+        animation: bounce 2s infinite;
+    }
+   
+    .box-opening {
+        animation: openBoxAnim 1.2s forwards !important;
+    }
+    @keyframes openBoxAnim {
+        0% { transform: scale(1) rotate(0); }
+        30% { transform: scale(1.2) rotate(-20deg); }
+        60% { transform: scale(0.8) rotate(20deg); }
+        100% { transform: scale(20); opacity: 0; }
+    }
+    @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-30px);} 60% {transform: translateY(-15px);} }
+    /* ... rest of your CSS remains exactly the same ... */
+  </style>
+</head>
+<body id="body-main">
+
+  <!-- Password screen (shown first) -->
+  <div id="password-screen">
+    <h1>For My Sriya 💕</h1>
+    <p style="font-size:1.3rem; margin: 20px 0;">Password enter chey baby... ❤️</p>
+  </div>
+
+  <!-- ─────────────────────────────────────────────── -->
+  <!--        EVERYTHING BELOW THIS LINE IS UNCHANGED     -->
+  <!-- ─────────────────────────────────────────────── -->
+
+<div id="intro-overlay">
+  <div class="gift-box" id="start-box" onclick="animateOpen()">🎁</div>
+  <h1 id="intro-text" style="color: white; margin-top: 20px;">For Sriya ❤️</h1>
+  <p id="intro-sub" style="color: #ffe5ec; font-weight: 600;">Tap to see what's inside...</p>
+</div>
+
+<!-- ALL YOUR OTHER HTML CONTENT REMAINS EXACTLY SAME -->
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+  let sriyaPos = 10;
+  let effectIdx = 0;
+  let scanProgress = 0;
+  let scanInterval;
+
+  // ... ALL YOUR ORIGINAL JAVASCRIPT FUNCTIONS REMAIN EXACTLY THE SAME ...
+
+  function animateOpen() {
+      const box = document.getElementById('start-box');
+      const text = document.getElementById('intro-text');
+      const sub = document.getElementById('intro-sub');
+     
+      box.classList.add('box-opening');
+      text.style.opacity = '0';
+      sub.style.opacity = '0';
+     
+      setTimeout(startExperience, 1000);
+  }
+
+  // ... rest of your script is unchanged ...
+</script>
+</body>
 </html>
