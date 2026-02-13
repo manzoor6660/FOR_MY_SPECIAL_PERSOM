@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>For My Sriya 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff4d6d;
+      --primary-dark: #c9184a;
+      --accent: #ff85a1;
+      --glass: rgba(255, 255, 255, 0.92);
+      --bg: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffc3a0, #ffafbd);
+      --gold: #d4af37;
+      --deep-red: #800020;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; user-select: none; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Quicksand', sans-serif;
+      background: var(--bg);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Paper Wave Animation */
+    @keyframes paperWave {
+      0% { transform: rotateX(0deg) rotateY(0deg) translateY(0); }
+      25% { transform: rotateX(5deg) rotateY(-3deg) translateY(-5px); }
+      50% { transform: rotateX(0deg) rotateY(0deg) translateY(-10px); }
+      75% { transform: rotateX(-5deg) rotateY(3deg) translateY(-5px); }
+      100% { transform: rotateX(0deg) rotateY(0deg) translateY(0); }
+    }
+
+    .paper-effect {
+      animation: paperWave 4s ease-in-out infinite;
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+
+    .floating-symbol {
+      position: absolute;
+      bottom: -50px;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatUp 8s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-110vh) rotate(360deg) scale(1.2); opacity: 0; }
+    }
+
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--primary);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: 0.8s ease-in-out;
+    }
+
+    .gift-box { 
+        font-size: 7rem; 
+        cursor: pointer; 
+        transition: 0.5s;
+        animation: bounce 2s infinite; 
+    }
+    
+    .box-opening {
+        animation: openBoxAnim 1.2s forwards !important;
+    }
+
+    @keyframes openBoxAnim {
+        0% { transform: scale(1) rotate(0); }
+        30% { transform: scale(1.2) rotate(-20deg); }
+        60% { transform: scale(0.8) rotate(20deg); }
+        100% { transform: scale(20); opacity: 0; }
+    }
+
+    @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-30px);} 60% {transform: translateY(-15px);} }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      width: 92%;
+      max-width: 400px;
+      padding: 2.5rem 1.5rem;
+      background: var(--glass);
+      backdrop-filter: blur(15px);
+      border-radius: 35px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+      border: 2px solid white;
+      text-align: center;
+      display: none;
+    }
+
+    h1 { font-family: 'Dancing Script', cursive; color: var(--primary-dark); font-size: 2.5rem; margin: 0 0 10px; }
+    h2 { color: #444; font-weight: 600; font-size: 1.1rem; line-height: 1.4; margin-bottom: 1.5rem; }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .btn {
+      width: 100%;
+      max-width: 280px;
+      padding: 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff4d6d 0%, #ff85a1 100%);
+      color: white;
+      box-shadow: 0 8px 15px rgba(255, 77, 109, 0.3);
+      transition: 0.3s;
+      margin: 0 auto;
+    }
+
+    .btn-fun {
+        background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+        box-shadow: 0 8px 15px rgba(106, 17, 203, 0.3);
+    }
+
+    .vanish-anim { animation: poof 0.5s forwards; pointer-events: none; }
+    @keyframes poof { 100% { transform: scale(0); opacity: 0; filter: blur(10px); } }
+    .fly-anim { background: transparent !important; box-shadow: none !important; color: transparent !important; animation: flyAway 1.2s ease-in forwards; position: relative; }
+    .fly-anim::before { content: '🕊️'; position: absolute; font-size: 3rem; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    @keyframes flyAway { 100% { transform: translate(350px, -450px) rotate(45deg); opacity: 0; } }
+    .spin-anim { animation: spinOut 0.8s forwards; pointer-events: none; }
+    @keyframes spinOut { 100% { transform: rotate(720deg) scale(0); opacity: 0; } }
+    .shake-anim { animation: shakeVanish 0.5s forwards; pointer-events: none; }
+    @keyframes shakeVanish { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } 100% { opacity: 0; transform: scale(0); } }
+
+    #map-container { background: #fff; padding: 25px; border-radius: 40px; }
+    .path-way {
+      position: relative; height: 110px; background: #fff0f3; border-radius: 45px;
+      margin: 20px 0; border: 3px dashed #ffccd5; overflow: hidden; display: flex; align-items: center;
+    }
+    .char { position: absolute; font-size: 2.2rem; transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1); top: 20px; }
+    .label { font-size: 0.65rem; font-weight: 800; color: var(--primary-dark); position: absolute; bottom: -18px; width: 60px; text-align: center; left: 50%; transform: translateX(-50%); }
+
+    .hug-animation {
+        animation: sweetHug 0.8s infinite alternate !important;
+    }
+    @keyframes sweetHug {
+        0% { transform: scale(1); }
+        100% { transform: scale(1.3); }
+    }
+
+    .heart-pop {
+        position: absolute;
+        animation: popUp 1s forwards;
+        font-size: 1.5rem;
+        z-index: 20;
+    }
+    @keyframes popUp {
+        0% { transform: translateY(0) scale(0); opacity: 1; }
+        100% { transform: translateY(-50px) scale(1.5); opacity: 0; }
+    }
+
+    .scanner-box {
+        width: 120px; height: 140px; border: 4px solid var(--primary); border-radius: 20px;
+        margin: 20px auto; position: relative; display: flex; align-items: center; justify-content: center;
+        background: #fff; overflow: hidden; cursor: pointer;
+        box-shadow: 0 0 20px rgba(255, 77, 109, 0.2);
+    }
+    .scan-line {
+        position: absolute; width: 100%; height: 6px; background: var(--primary);
+        top: 0; box-shadow: 0 0 15px var(--primary); z-index: 3; display: none;
+    }
+    @keyframes scanMove { 0% { top: 0; } 100% { top: 100%; } }
+    .scanner-active .scan-line { display: block; animation: scanMove 2s linear infinite; }
+    .finger-icon { font-size: 3.5rem; }
+
+    .stage { display: none; }
+    .active { display: block !important; }
+
+    #agreement-list { text-align: left; background: #fff; padding: 15px; border-radius: 20px; border: 1px solid #ffccd5; margin-bottom: 15px; height: 200px; overflow-y: auto; }
+    #agreement-list li { font-size: 0.85rem; margin-bottom: 8px; list-style: none; color: #555; border-bottom: 1px dashed #ffe5ec; padding-bottom: 4px;}
+    #agreement-list li::before { content: '🌸 '; }
+
+    /* --- FINAL SECTIONS --- */
+    .final-contract {
+        background: #fffcf5;
+        border: 2px solid #e6d5b8;
+        padding: 20px;
+        border-radius: 10px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.6s ease;
+    }
+
+    .as-stamp-paper {
+        background: #fffef0 !important;
+        border: 4px solid #4a7c44 !important;
+        border-top: 25px solid #4a7c44 !important;
+        background-image: radial-gradient(#d4af37 0.5px, transparent 0.5px), repeating-linear-gradient(transparent, transparent 27px, #e8e3d5 28px) !important;
+        background-size: 20px 20px, 100% 28px !important;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2) !important;
+    }
+
+    .seal {
+        position: absolute; bottom: 10px; right: 10px;
+        width: 80px; height: 80px; border: 4px double var(--deep-red);
+        border-radius: 50%; color: var(--deep-red); font-weight: 800;
+        display: flex; align-items: center; justify-content: center;
+        transform: rotate(-20deg) scale(5); opacity: 0;
+        font-size: 0.6rem; text-align: center;
+        background: rgba(128, 0, 32, 0.05);
+        z-index: 5;
+    }
+
+    .seal-animate {
+        animation: stampAction 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes stampAction {
+        0% { transform: rotate(-45deg) scale(5); opacity: 0; }
+        100% { transform: rotate(-20deg) scale(1); opacity: 1; filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.3)); }
+    }
+
+    /* --- ADJUSTED FINAL WHITE SCREEN --- */
+    #final-white-screen {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at center, #ffffff 0%, #fff5f7 100%);
+        z-index: 4000;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .final-content-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        max-width: 350px;
+        z-index: 2;
+    }
+
+    .elegant-border {
+        position: absolute;
+        inset: 15px;
+        border: 2px solid var(--gold);
+        pointer-events: none;
+        animation: borderShimmer 3s infinite alternate;
+    }
+
+    @keyframes borderShimmer {
+      0% { box-shadow: 0 0 10px rgba(212, 175, 55, 0.2); border-color: #d4af37; }
+      100% { box-shadow: 0 0 30px rgba(212, 175, 55, 0.6); border-color: #f1c40f; }
+    }
+
+    .elegant-border::before {
+        content: ''; position: absolute; inset: 5px; border: 1px solid var(--gold);
+    }
+
+    .heart-logo {
+        font-size: 6rem;
+        filter: drop-shadow(0 0 15px rgba(255, 77, 109, 0.5));
+        animation: heartBeat 1.2s infinite ease-in-out;
+    }
+
+    @keyframes heartBeat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.15); }
+    }
+
+    .names-text {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.8rem;
+        color: #2c3e50;
+        margin: 10px 0;
+        font-weight: 700;
+        animation: fadeInDown 1.5s ease;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sealed-text {
+        width: 100%;
+        font-family: 'Quicksand', sans-serif;
+        font-weight: 700;
+        letter-spacing: 4px;
+        color: var(--deep-red);
+        text-transform: uppercase;
+        border-top: 1.5px solid var(--deep-red);
+        border-bottom: 1.5px solid var(--deep-red);
+        padding: 10px 0;
+        margin: 20px 0;
+        font-size: 0.9rem;
+        opacity: 0;
+        animation: elegantFadeIn 1s forwards 0.5s;
+    }
+
+    .final-message {
+        font-size: 1.1rem;
+        color: #444;
+        line-height: 1.6;
+        font-weight: 500;
+        margin-bottom: 25px;
+        max-width: 90%;
+        animation: elegantFadeIn 1s forwards 0.8s;
+        opacity: 0;
+    }
+
+    .bujji-baby {
+        color: var(--primary-dark);
+        font-size: 1.8rem;
+        font-family: 'Dancing Script', cursive;
+        animation: elegantFadeIn 1s forwards 1.2s;
+        opacity: 0;
+    }
+
+    @keyframes elegantFadeIn { 
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .gift-closing {
+        position: fixed;
+        inset: 0;
+        background: var(--primary);
+        z-index: 3000;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .closing-box {
+        font-size: 8rem;
+        animation: packBox 2.5s ease-in-out forwards;
+    }
+
+    @keyframes packBox {
+        0% { transform: scale(0); opacity: 0; }
+        30% { transform: scale(1.2); opacity: 1; }
+        100% { transform: scale(10); opacity: 0; }
+    }
+
+    .petal {
+        position: absolute;
+        background-color: #ffb7c5;
+        border-radius: 150% 0 150% 0;
+        opacity: 0.7;
+        pointer-events: none;
+        z-index: 1;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.8; }
+        100% { transform: translateY(110vh) rotate(360deg); opacity: 0.2; }
+    }
+  </style>
+</head>
+<body id="body-main">
+
+<div id="intro-overlay">
+  <div class="gift-box" id="start-box" onclick="animateOpen()">🎁</div>
+  <h1 id="intro-text" style="color: white; margin-top: 20px;">For Sriya ❤️</h1>
+  <p id="intro-sub" style="color: #ffe5ec; font-weight: 600;">Tap to see what's inside...</p>
+</div>
+
+<div id="map-container" class="container">
+    <h1 style="font-size: 1.5rem;">The Journey to Us...</h1>
+    <div class="path-way" id="mapPath">
+        <div id="manzoor-stat" class="char" style="left: 70%;">👨‍💼<div class="label">Manzoor</div></div>
+        <div id="sriya-move" class="char" style="left: 10%;">👸<div class="label">Sriya</div></div>
+    </div>
+    <p id="map-text" style="font-size: 0.8rem; color: #ff4d6d; font-weight: bold;">Coming closer... ✨</p>
+</div>
+
+<div class="container" id="mainCard">
+  
+  <div id="s1" class="stage active">
+    <h1>Hai Sriya ❤️</h1>
+    <h2>Before we start... Am I your favorite person?</h2>
+    <div class="buttons">
+      <button class="btn" onclick="nextWithMap(2)">Obviously! 🥰</button>
+      <button class="btn" onclick="handleWrong(this, 'alert', 'Correct gha chapu! ❤️')">Maybe? 🤔</button>
+    </div>
+  </div>
+
+  <div id="s2" class="stage">
+    <h1>Talsu ley sriya ✨</h1>
+    <h2>Do you love me more than Paneer/Sweets?</h2>
+    <div class="buttons">
+      <button class="btn" onclick="nextWithMap(3)">NO</button>
+      <button class="btn btn-fun" onclick="handleWrong(this, 'alert', 'muskoni food annu😂')">Yes </button>
+      <button class="btn btn-fun" style="background: #ffa500;" onclick="handleWrong(this, 'alert', 'fash wash konivali')">Bribe Me</button>
+    </div>
+  </div>
+
+  <div id="s3" class="stage">
+    <h1>Food First 🍕</h1>
+    <h2>Happy ga Unthava ma natho untay?</h2>
+    <div class="buttons">
+      <button class="btn" onclick="nextWithMap(4)">Ayla untha ma</button>
+      <button class="btn" onclick="handleWrong(this)">YES</button> 
+    </div>
+  </div>
+
+  <div id="s4" class="stage">
+    <h1>Undochu gha ma! Happy ga 😇</h1>  
+    <h2>Happy ha E Valentine's day nunchi Inka Durangha Untham...</h2>
+    <div class="buttons">
+      <button class="btn" onclick="nextWithMap(5)">excited ✨</button>
+      <button class="btn" onmouseover="handleDodge(this)" onclick="handleWrong(this, 'alert', 'Ma ayndhuku chapu natna ')">aylha undagalanu ma</button>
+    </div>
+  </div>
+
+  <div id="s5" class="stage">
+    <h1>EXITED ha ma? </h1>
+    <h2>Naa meeda kopam thaggindha mari?</h2>
+    <div class="buttons">
+      <button class="btn" onclick="nextWithMap(6)">Thaggindhi ley 😇</button>
+      <button class="btn" onclick="handleWrong(this)">Inka ledhu 😡</button>
+    </div>
+  </div>
+
+  <div id="s6" class="stage">
+    <h1>Wait! A Test... 🕵️‍♀️</h1>
+    <h2>oka vayla food / Manzoor oka room lho untay ay room ki vosthav  </h2>
+    <div class="buttons">
+      <button class="btn" onclick="nextWithMap(7)">Manzoor🍫</button>
+      <button class="btn btn-fun" onclick="handleWrong(this, 'alert', 'vinni nattu natisthav click chaiku antay vinnava  ')">Don't Click Me! </button>
+      <button class="btn" onclick="nextWithMap(7)">Food</button>
+      <button class="btn btn-fun" style="background: #4ecdc4;" onclick="handleWrong(this, 'Madam okati select chaskondhi ')">I want both!</button>
+    </div>
+  </div>
+
+  <div id="s7" class="stage">
+    <h1>ABHO 💖</h1>
+    <h2>Sriya, are you ready for something special?</h2>
+    <div class="buttons">
+      <button class="btn" onclick="nextWithMap(8)">Ready! 💃</button>
+      <button class="btn" onclick="handleWrong(this)">No 🙈</button>
+    </div>
+  </div>
+
+  <div id="s8" class="stage">
+    <h1>One Question... 💍</h1>
+    <h2>Will you marry me?</h2>
+    <div class="buttons">
+      <button class="btn" onclick="handleWrong(this, 'alert', 'Manusulho matta chapu! 😂')">Yes 💍</button>
+      <button class="btn" onclick="nextWithMap(9)">No 😢</button>
+    </div>
+  </div>
+
+  <div id="s9" class="stage">
+    <h1>Chaskova ma saray serious gha .</h1>
+    <h2>Will you be my Valentine?</h2>
+    <div class="buttons">
+      <button id="val-no" class="btn" onclick="handleValNo()">no!</button>
+      <button id="val-yes" class="btn" style="display:none;" onclick="nextWithMap(10)">YES! ❤️</button>
+    </div>
+  </div>
+
+  <div id="s10" class="stage">
+    <h1>Last promise... 🤞</h1>
+    <h2>Will you promise to never let go?</h2>
+    <div class="buttons">
+      <button class="btn" onclick="nextWithMap(11)">I Promise ❤️</button>
+    </div>
+  </div>
+
+  <div id="s11" class="stage">
+    <h1 style="font-size: 1.8rem;">Love Agreement 📜</h1>
+    <div id="agreement-list">
+        <li>Never let go of Manzoor's hand.</li>
+        <li>10 extra kisses daily.</li>
+        <li>Share all your food paneer vodhu ley.</li>
+        <li>Be my official GF forever.</li>
+        <li>Never go to sleep without kiss.</li>
+        <li>Chapindhi vinni jagarthagha undali.</li>
+        <li>Unlimited forehead kisses on demand even not aske for it .</li>
+        <li>Holding hands until we are 80.</li>
+        <li>Advakundha undali.</li>
+        <li>roju pics pampali.</li>
+        <li>Adiginapudhu kadhu voddhu annakudhu.</li>
+        <li>movies chudali hug chaskoni.</li>
+        <li>Being my permanent partner in crime.</li>
+        <li>Muddu pedtay peticinchukovali tirigi malli ichayali.</li>
+        <li>Never staying angry for more than 5 minutes.</li>
+        <li>Manzoor gets to stare at you for 5 mins daily.</li>
+        <li>prathi roju mrg lassi muddulu ivvali .</li>
+        <li>adiginapudhu video call chyali .</li>
+        <li>kotkunnha nuvya handle chayali solve chayali.</li>
+    </div>
+    <div style="margin-bottom: 15px;">
+        <input type="checkbox" id="acceptCheck" onclick="toggleAgreeBtn()">
+        <label for="acceptCheck" style="font-weight: bold; color: var(--primary); font-size: 0.9rem;"> I accept all terms 💖</label>
+    </div>
+    <div class="buttons">
+        <button id="goToScannerBtn" class="btn" style="display:none;" onclick="goToStage(12)">Next: Fingerprint ☝️</button>
+    </div>
+  </div>
+
+  <div id="s12" class="stage">
+    <h1>Biometric Scan ☝️</h1>
+    <p style="font-size: 0.8rem; color: #666;">Mi amulyamaina vayli mudrha vaiyandhi</p>
+    <div style="display: flex; flex-direction: column; align-items: center;">
+        <div class="scanner-box" id="scanner" onmousedown="startScan()" onmouseup="stopScan()" ontouchstart="startScan()" ontouchend="stopScan()">
+            <div class="scan-line"></div>
+            <div class="finger-icon">☝️</div>
+        </div>
+        <div id="scan-status" style="font-weight: bold; color: var(--primary); margin-top: 10px;">0% Scanned</div>
+    </div>
+  </div>
+
+  <div id="s13" class="stage">
+    <h1>Final Signature ✍️</h1>
+    <p style="font-size: 0.8rem; color: #666;">Mi Peru Type Chayandhi</p>
+    <input type="text" id="sriyaName" placeholder="Type 'Sriya' here..." style="width: 85%; padding: 12px; border-radius: 12px; border: 2px solid var(--accent); font-family: 'Dancing Script'; font-size: 1.6rem; text-align: center; margin-bottom: 20px;">
+    <div class="buttons">
+        <button class="btn" onclick="submitToReview()">Review Contract 📄</button>
+    </div>
+  </div>
+
+  <div id="s14" class="stage">
+    <h1>Review & Confirm</h1>
+    <div class="final-contract" id="contractPaper">
+        <div class="stamp-header-text" id="stampHead" style="display:none; color: #4a7c44; font-weight: bold; font-size: 0.7rem;">GOVERNMENT OF MANZOOR'S HEART</div>
+        <h3 style="font-size: 0.9rem; margin: 0;">OFFICIAL PARTNERSHIP DEAL</h3>
+        <p style="font-size: 0.75rem; text-align: left; line-height: 1.8; margin-top: 15px;">
+          This legal document confirms that <b id="displaySign" style="font-family: 'Dancing Script'; font-size: 1.1rem; color: var(--primary-dark);"></b> has successfully captured Manzoor's heart. <br><br>
+          From this moment on, you are the <b>Official Mine</b> of this household. You have the right to unlimited hugs and the duty to love Manzoor forever. ❤️
+        </p>
+        <div class="seal" id="officialSeal">OFFICIALLY<br>STAMPED</div>
+    </div>
+    <div class="buttons" style="margin-top: 20px;">
+        <button id="stampBtn" class="btn" onclick="applySeal()">Apply Final Stamp 🏆</button>
+        <button id="finalSubmitBtn" class="btn" style="background: #2ecc71; display: none;" onclick="goToStage(15)">Submit to My Baby 🚀</button>
+    </div>
+  </div>
+
+  <div id="s15" class="stage">
+    <h1>My Dearest Sriya,</h1>
+    <p style="line-height: 1.7; font-size: 0.95rem; color: #333;">You are  My 'Sweet Sweet Sriya' to my life, and you are the beat to my heart. Will you stay by my side until the very end What ever it will be?</p>
+    <div class="buttons">
+        <button class="btn" onclick="goToStage(16)">Yes, Forever! 💋</button>
+    </div>
+  </div>
+
+  <div id="s16" class="stage">
+    <h1 style="font-size: 3.5rem;">Muahhh 💋</h1>
+    <div id="final-hug-emoji" style="font-size: 5.5rem; margin: 15px;">👩‍❤️‍👨</div>
+    <div class="buttons">
+        <button class="btn" onclick="goToStage(17)">Saray inka</button>
+    </div>
+  </div>
+
+  <div id="s17" class="stage paper-effect" style="padding: 10px;">
+    <div style="font-size: 4rem;">💌</div>
+    <h1 style="font-size: 1.8rem; margin: 5px 0;">Happy Valentine's Day Sriya!</h1>
+    <div style="font-size: 3.5rem;" class="hug-animation">💝</div>
+    <p style="font-style: italic; color: #444; margin: 5px 0; font-weight: 600;">"Na bangaru Sriya kada "</p>
+    <p style="font-size: 0.8rem; color: #666; padding: 0 5px;">"Happy ga undali kanna adusthu undakundha godava padali". Parallel lines cant intersect each other.But they can walk together till INFINITY.will be my Parallel line ❤️</p>
+    <div style="margin-top: 10px; font-size: 2rem; letter-spacing: 10px;">💍♾️👫</div>
+    <div class="buttons" style="margin-top: 20px;">
+        <button class="btn" onclick="goToStage(18)">Click karo 💝</button>
+    </div>
+  </div>
+
+  <div id="s18" class="stage">
+    <h1>Official Love Bond 📜</h1>
+    <div class="final-contract as-stamp-paper" id="downloadBondPaper" style="margin-bottom: 20px; border: 4px solid var(--gold) !important;">
+        <div style="text-align: center; border-bottom: 2px solid #4a7c44; margin-bottom: 10px; padding-bottom: 5px;">
+            <span style="font-size: 0.6rem; letter-spacing: 2px; font-weight: bold; color: #4a7c44;">KINGDOM OF SOULMATES</span>
+        </div>
+        <h3 style="font-size: 1rem; margin: 0; font-family: 'Playfair Display', serif; color: #2c3e50;">CERTIFICATE OF ETERNAL LOVE</h3>
+        <p style="font-size: 0.8rem; text-align: left; line-height: 1.6; margin-top: 15px; color: #444;">
+          This serves as a lifetime decree that <b id="displaySign2" style="font-family: 'Dancing Script'; font-size: 1.3rem; color: var(--primary-dark);"></b> has officially and irrevocably captured Manzoor's heart. <br><br>
+          From this moment forth, you are designated as the <b>Official Valentine</b> of this life. This bond is unbreakable, sweeter than Paneer, and stronger than any law. I love you more than words can say, Kanna. ❤️
+        </p>
+        <div style="margin-top: 25px; display: flex; justify-content: space-between; align-items: flex-end;">
+            <div style="text-align: left;">
+                <div style="font-size: 0.6rem; color: #666;">Verified By</div>
+                <div style="font-family: 'Dancing Script'; font-size: 1rem; border-top: 1px solid #ccc;">Manzoor</div>
+            </div>
+            <div style="text-align: right;">
+                <div style="font-size: 0.6rem; color: #666;">Biometric Verified ✓</div>
+                <div style="font-size: 1.8rem;">👆</div>
+            </div>
+        </div>
+        <div class="seal seal-animate" style="bottom: 40px; right: 20px; border-color: var(--deep-red); color: var(--deep-red); transform: rotate(-15deg);">OFFICIALLY<br>STAMPED</div>
+    </div>
+    <div class="buttons">
+        <button id="sealForeverBtn" class="btn" style="background: linear-gradient(to right, #d4af37, #b8860b);" onclick="finishJourney()">Seal Forever ✨</button>
+        <button id="finalClickMeBtn" class="btn" style="display:none; background: linear-gradient(135deg, #6a11cb, #2575fc);" onclick="handleFinalAlert()">Click Me! 💖</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="gift-closing" id="giftClosing">
+    <div class="closing-box">🎁</div>
+    <h1 style="color: white; font-family: 'Dancing Script'; margin-top: 20px;">Sealing our memories...</h1>
+</div>
+
+<div id="final-white-screen">
+    <div class="elegant-border"></div>
+    <div class="final-content-wrapper">
+        <div class="heart-logo">💖</div>
+        <div class="names-text">Sriya & Manzoor</div>
+        <div class="sealed-text">OUR LOVE STORY SEALED FOREVER</div>
+        
+        <p class="final-message">
+            "Miss you a lot. I love you kanna! manam ilagay kotukunthu undali..."
+        </p>
+        
+        <div class="bujji-baby">
+            Happy Valentine's Day, Bujji Baby! 💍
+        </div>
+    </div>
+    <div style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none;" id="stars-container"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+  let sriyaPos = 10;
+  let effectIdx = 0;
+  let scanProgress = 0;
+  let scanInterval;
+
+  function animateOpen() {
+      const box = document.getElementById('start-box');
+      const text = document.getElementById('intro-text');
+      const sub = document.getElementById('intro-sub');
+      
+      box.classList.add('box-opening');
+      text.style.opacity = '0';
+      sub.style.opacity = '0';
+      
+      setTimeout(startExperience, 1000);
+  }
+
+  function startExperience() {
+    document.getElementById('intro-overlay').style.display = 'none';
+    document.getElementById('mainCard').style.display = 'block';
+    confetti({ particleCount: 150, spread: 70, origin: {y: 0.6} });
+  }
+
+  function handleWrong(btn, type = "", msg = "") {
+    if (type === "alert") { alert(msg); return; }
+    const effects = ["vanish-anim", "fly-anim", "spin-anim", "shake-anim"];
+    btn.classList.add(effects[effectIdx % effects.length]);
+    effectIdx++;
+  }
+
+  function handleValNo() {
+    alert("Urkya ley Malli question chadivi answer chai baby");
+    document.getElementById('val-no').style.display = 'none';
+    document.getElementById('val-yes').style.display = 'block';
+  }
+
+  function handleDodge(btn) {
+    btn.style.position = 'fixed';
+    btn.style.left = Math.random() * (window.innerWidth - 150) + 'px';
+    btn.style.top = Math.random() * (window.innerHeight - 100) + 'px';
+    btn.style.zIndex = "1000";
+  }
+
+  function nextWithMap(n) {
+    const card = document.getElementById('mainCard');
+    const map = document.getElementById('map-container');
+    const sriya = document.getElementById('sriya-move');
+    const manzoor = document.getElementById('manzoor-stat');
+    const mapText = document.getElementById('map-text');
+    
+    card.style.display = 'none';
+    map.style.display = 'block';
+    
+    sriyaPos = 10 + (n - 1) * 6;
+    
+    if(n >= 11) { 
+        sriya.style.left = "68%"; 
+        manzoor.style.left = "70%";
+        mapText.innerText = "WE MET! ❤️";
+        sriya.classList.add('hug-animation');
+        manzoor.classList.add('hug-animation');
+        for(let i=0; i<5; i++) { createHeartPop(); }
+    } else { 
+        sriya.style.left = sriyaPos + "%"; 
+        mapText.innerText = "Getting closer to Manzoor... 🥰";
+    }
+
+    setTimeout(() => {
+        map.style.display = 'none';
+        card.style.display = 'block';
+        goToStage(n);
+    }, 2000);
+  }
+
+  function createHeartPop() {
+      const heart = document.createElement('div');
+      heart.className = 'heart-pop';
+      heart.innerText = '❤️';
+      heart.style.left = (60 + Math.random() * 20) + '%';
+      heart.style.top = '20px';
+      document.getElementById('mapPath').appendChild(heart);
+      setTimeout(() => heart.remove(), 1000);
+  }
+
+  function goToStage(n) {
+    document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+    const targetStage = document.getElementById(`s${n}`);
+    targetStage.classList.add('active');
+    confetti({ particleCount: 40, origin: { y: 0.7 } });
+    
+    if(n === 16) {
+        document.getElementById('final-hug-emoji').classList.add('hug-animation');
+    }
+    
+    if(n === 18) {
+        document.getElementById('displaySign2').innerText = document.getElementById('sriyaName').value.trim() || "Sriya";
+    }
+  }
+
+  function toggleAgreeBtn() {
+    document.getElementById('goToScannerBtn').style.display = 
+        document.getElementById('acceptCheck').checked ? 'block' : 'none';
+  }
+
+  function startScan() {
+    const scanner = document.getElementById('scanner');
+    scanner.classList.add('scanner-active');
+    scanInterval = setInterval(() => {
+        scanProgress += 2;
+        document.getElementById('scan-status').innerText = scanProgress + "% Scanned";
+        if(scanProgress >= 100) {
+            clearInterval(scanInterval);
+            confetti({ particleCount: 60 });
+            setTimeout(() => goToStage(13), 800);
+        }
+    }, 40);
+  }
+
+  function stopScan() {
+    document.getElementById('scanner').classList.remove('scanner-active');
+    if(scanProgress < 100) {
+        clearInterval(scanInterval);
+        scanProgress = 0;
+        document.getElementById('scan-status').innerText = "Try holding it down...";
+    }
+  }
+
+  function submitToReview() {
+    const nameInput = document.getElementById('sriyaName').value.trim();
+    if(nameInput.toLowerCase() === "sriya") {
+        document.getElementById('displaySign').innerText = nameInput;
+        goToStage(14);
+    } else {
+        alert("Correct gha type chai 'Sriya' ani. ❤️");
+    }
+  }
+
+  function applySeal() {
+    const seal = document.getElementById('officialSeal');
+    const paper = document.getElementById('contractPaper');
+    const header = document.getElementById('stampHead');
+    
+    paper.classList.add('as-stamp-paper');
+    header.style.display = 'block';
+    
+    seal.classList.add('seal-animate');
+    document.getElementById('stampBtn').style.display = "none";
+    
+    setTimeout(() => {
+        document.getElementById('finalSubmitBtn').style.display = "block";
+        confetti({ particleCount: 80, colors: ['#4a7c44', '#c9184a'] });
+    }, 400);
+  }
+
+  // --- NEW LOGIC FOR SCREENSHOT AND CLICK ME ---
+  function finishJourney() {
+      alert("Take a screenshot of our Official Bond! 📸❤️");
+      // Hide the first button and show the "Click Me" button
+      document.getElementById('sealForeverBtn').style.display = 'none';
+      document.getElementById('finalClickMeBtn').style.display = 'block';
+  }
+
+  function handleFinalAlert() {
+      alert("tisko manna tiskonava");
+      // Now proceed to the final professional end screen
+      startFinalTransition();
+  }
+
+  function startFinalTransition() {
+      document.getElementById('giftClosing').style.display = 'flex';
+      
+      setTimeout(() => {
+          document.getElementById('giftClosing').style.display = 'none';
+          document.getElementById('final-white-screen').style.display = 'flex';
+          
+          // Generate professional star/sparkle effect
+          const container = document.getElementById('stars-container');
+          for(let i=0; i<50; i++) {
+              const star = document.createElement('div');
+              star.innerHTML = '✨';
+              star.style.position = 'absolute';
+              star.style.left = Math.random() * 100 + '%';
+              star.style.top = Math.random() * 100 + '%';
+              star.style.opacity = Math.random();
+              star.style.fontSize = Math.random() * 20 + 'px';
+              star.style.animation = `bounce ${2 + Math.random() * 3}s infinite`;
+              container.appendChild(star);
+          }
+
+          // Professional Petal Fall
+          for(let i=0; i<20; i++) {
+            createPetal();
+          }
+
+          confetti({ 
+              particleCount: 200, 
+              spread: 120, 
+              origin: { y: 0.5 },
+              colors: ['#ff4d6d', '#d4af37', '#ffffff', '#ff85a1']
+          });
+      }, 2500);
+  }
+
+  function createPetal() {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.width = Math.random() * 15 + 10 + 'px';
+      petal.style.height = petal.style.width;
+      petal.style.animationDuration = Math.random() * 3 + 4 + 's';
+      petal.style.animationDelay = Math.random() * 5 + 's';
+      document.getElementById('final-white-screen').appendChild(petal);
+  }
+
+  setInterval(() => {
+    const h = document.createElement('div');
+    h.className = 'floating-symbol';
+    h.innerHTML = ['❤️', '💖', '💕', '🌸', '✨', '🍦'][Math.floor(Math.random()*6)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (Math.random() * 20 + 15) + 'px';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 8000);
+  }, 600);
+</script>
+</body>
+</html>
